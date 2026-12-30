@@ -1,0 +1,6 @@
+<svg viewBox="0 0 346 604" role="img" aria-labelledby="career-title career-description" xmlns="http://www.w3.org/2000/svg">
+  <title id="career-title">Application review workflow</title>
+  <desc id="career-description">A scheduled search validates vacancies and removes duplicates. AI-assisted evaluation and ranking guide cover letter generation. Validated documents are delivered and tracked for human review.</desc>
+  {% assign stages = "Scheduled execution|Opportunity discovery|Validation and deduplication|AI-assisted evaluation|Evidence-based ranking|Document generation|Evidence and PDF checks|Delivery and tracking|Human review" | split: "|" %}
+  {% include workflow-stages.svg stages=stages group="career" %}
+</svg>

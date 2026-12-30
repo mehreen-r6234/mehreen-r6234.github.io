@@ -1,0 +1,10 @@
+  {% for stage in include.stages %}
+  <g transform="translate(0 {{ forloop.index0 | times: 69 }})">
+    <rect x="25" y="4" width="296" height="40" rx="6" fill="{% if forloop.last %}var(--link){% else %}{% cycle include.group: '#f0ecf2', '#f7eeea' %}{% endif %}"/>
+    <text x="173" y="29" text-anchor="middle" font-size="15" font-weight="600" fill="{% if forloop.last %}white{% else %}var(--ink){% endif %}">{{ stage }}</text>
+    {% unless forloop.last %}
+    <path d="M173 44v19" stroke="var(--mauve)" stroke-width="1.5"/>
+    <path d="M169 62h8l-4 8Z" fill="var(--mauve)"/>
+    {% endunless %}
+  </g>
+  {% endfor %}

@@ -1,0 +1,33 @@
+<svg class="opal-flow" viewBox="0 0 346 392" role="img" aria-labelledby="flow-title flow-description" xmlns="http://www.w3.org/2000/svg">
+  <title id="flow-title">Conceptual architecture of an Opal workflow</title>
+  <desc id="flow-description">A scheduler or webhook triggers a workflow agent, which coordinates specialized agents. They use structured inputs and outputs, conditional logic and error handling, and call built-in and custom tools to act in Optimizely CMP.</desc>
+  <defs>
+    <marker id="flow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path fill="var(--mauve)" d="M0 0 8 4 0 8Z"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="var(--mauve)" stroke-width="1.5">
+    <path d="M87 43V57H259V43"/>
+    <path d="M173 57V75 M173 117V145 M173 239V267 M173 309V337" marker-end="url(#flow-arrow)"/>
+  </g>
+  <g fill="#f0ecf2">
+    <rect x="14" y="3" width="146" height="40" rx="6"/>
+    <rect x="186" y="3" width="146" height="40" rx="6"/>
+    <rect x="45" y="77" width="256" height="40" rx="6" fill="#f7eeea"/>
+    <rect x="14" y="147" width="318" height="92" rx="6"/>
+    <rect x="45" y="269" width="256" height="40" rx="6" fill="#f7eeea"/>
+    <rect x="45" y="339" width="256" height="40" rx="6" fill="var(--link)"/>
+  </g>
+  <g text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="600">
+    <text x="87" y="28">Scheduler</text>
+    <text x="259" y="28">Webhook</text>
+    <text x="173" y="102">Workflow agent</text>
+    <text x="173" y="174">Specialized agents</text>
+    <g font-size="14" font-weight="400">
+      <text x="173" y="199">Structured inputs and outputs</text>
+      <text x="173" y="220">Conditional logic and error handling</text>
+    </g>
+    <text x="173" y="294">Built-in and custom tools</text>
+    <text x="173" y="364" fill="white">Optimizely CMP</text>
+  </g>
+</svg>

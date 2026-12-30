@@ -1,0 +1,6 @@
+<svg viewBox="0 0 346 397" role="img" aria-labelledby="mask-title mask-description" xmlns="http://www.w3.org/2000/svg">
+  <title id="mask-title">MaskedOrNot inference pipeline</title>
+  <desc id="mask-description">The detector locates faces. The highest-confidence face is cropped and preprocessed, then the classifier returns scores for mask and no mask.</desc>
+  {% assign stages = "Input image|Face detection (ONNX)|Face extraction|Image preprocessing|Mask classification (TensorFlow Lite)|Prediction scores" | split: "|" %}
+  {% include workflow-stages.svg stages=stages group="mask" %}
+</svg>

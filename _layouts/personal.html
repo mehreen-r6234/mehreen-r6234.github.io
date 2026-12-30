@@ -1,0 +1,64 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.layout == 'personal' %}
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.author.name }}</title>
+  {% else %}
+    {% include base_path %}
+    {% include seo.html %}
+    {% include head/custom.html %}
+    <link href="{{ base_path }}/feed.xml" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
+  {% endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Sacramento&amp;display=swap">
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/personal.css">
+</head>
+<body>
+  <header>
+    <a class="name" href="{{ site.baseurl }}/">{{ site.author.name }}</a>
+    <nav aria-label="Main">
+      {% for item in site.data.navigation.main %}
+        <a href="{{ site.baseurl }}{{ item.url }}"{% if page.permalink == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  <div class="site-page">
+    <aside class="profile" aria-label="Profile and links">
+      <img class="portrait" src="{{ site.baseurl }}/images/{{ site.author.avatar }}" alt="{{ site.author.name }}" width="220" height="220">
+      <div class="facts">
+        <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Dhaka, Bangladesh</span>
+        <span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v3M2 12h20M12 11v3"/></svg>{{ site.author.employer }}</span>
+      </div>
+      <div class="actions">
+        <a href="mailto:{{ site.author.email }}"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+        <a href="https://github.com/{{ site.author.github }}"><i aria-hidden="true">&#xf09b;</i>GitHub</a>
+        <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/"><i aria-hidden="true">&#xf08c;</i>LinkedIn</a>
+      </div>
+      <div class="actions">
+        <a href="{{ site.baseurl }}/files/Mehreen_Rahman_Resume_Academic.pdf" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Academic CV</a>
+        <a href="{{ site.baseurl }}/files/Mehreen_Rahman_Resume.pdf" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Résumé</a>
+      </div>
+    </aside>
+    {% if page.permalink == '/' %}
+    <main class="intro">
+      <h1>Hi, I'm <span>Mehreen.</span></h1>
+      {{ content }}
+    </main>
+    {% else %}
+    <main class="detail">
+      {% if page.layout == 'personal' %}<h1{% if page.hide_title %} class="visually-hidden"{% endif %}>{{ page.title | escape }}</h1>{% endif %}
+      {{ content }}
+    </main>
+    {% endif %}
+  </div>
+  <footer>
+    <span>© {{ site.time | date: "%Y" }} {{ site.author.name }}</span>
+  </footer>
+  {% unless page.layout == 'personal' %}{% include scripts.html %}{% endunless %}
+</body>
+</html>

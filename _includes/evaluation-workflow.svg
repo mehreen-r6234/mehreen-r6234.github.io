@@ -1,0 +1,6 @@
+<svg viewBox="0 0 346 466" role="img" aria-labelledby="evaluation-title evaluation-description" xmlns="http://www.w3.org/2000/svg">
+  <title id="evaluation-title">Model evaluation workflow</title>
+  <desc id="evaluation-description">Images from the evaluation dataset are preprocessed and passed through the model. Predictions are compared with ground truth to calculate performance metrics. Failure analysis and reporting inform the next round of evaluation.</desc>
+  {% assign stages = "Evaluation dataset|Image preprocessing|Model inference|Ground truth comparison|Performance metrics|Failure analysis and reporting|Model re-evaluation" | split: "|" %}
+  {% include workflow-stages.svg stages=stages group="evaluation" %}
+</svg>

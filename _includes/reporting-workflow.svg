@@ -1,0 +1,44 @@
+<svg viewBox="0 0 346 410" role="img" aria-labelledby="report-title report-description" xmlns="http://www.w3.org/2000/svg">
+  <title id="report-title">Scheduled reporting workflow</title>
+  <desc id="report-description">Jenkins schedules data retrieval from internal APIs and Amazon Redshift. After transformation and client-specific processing, Excel or CSV reports are delivered by email, SFTP, or Optimizely CMP.</desc>
+  <defs>
+    <marker id="report-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path fill="var(--mauve)" d="M0 0 8 4 0 8Z"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="var(--mauve)" stroke-width="1.5">
+    <path d="M173 44V59M83 118V133H263V118M56 344H290"/>
+    <g marker-end="url(#report-arrow)">
+      <path d="M173 59H83V76"/>
+      <path d="M173 59H263V76"/>
+      <path d="M173 133V150"/>
+      <path d="M173 192V220"/>
+      <path d="M173 262V290"/>
+      <path d="M173 332V360"/>
+      <path d="M56 344V360"/>
+      <path d="M290 344V360"/>
+    </g>
+  </g>
+  <g fill="#f0ecf2">
+    <rect x="25" y="4" width="296" height="40" rx="6" fill="var(--link)"/>
+    <rect x="2" y="78" width="162" height="40" rx="6"/>
+    <rect x="182" y="78" width="162" height="40" rx="6"/>
+    <rect x="25" y="152" width="296" height="40" rx="6" fill="#f7eeea"/>
+    <rect x="25" y="222" width="296" height="40" rx="6"/>
+    <rect x="25" y="292" width="296" height="40" rx="6" fill="#f7eeea"/>
+    <rect x="3" y="362" width="106" height="40" rx="6"/>
+    <rect x="120" y="362" width="106" height="40" rx="6"/>
+    <rect x="237" y="362" width="106" height="40" rx="6"/>
+  </g>
+  <g text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">
+    <text x="173" y="29" fill="white">Jenkins scheduler</text>
+    <text x="83" y="103">Internal APIs</text>
+    <text x="263" y="103">Amazon Redshift</text>
+    <text x="173" y="177">Extraction and transformation</text>
+    <text x="173" y="247">Client-specific processing</text>
+    <text x="173" y="317">Excel and CSV report generation</text>
+    <text x="56" y="387">Email</text>
+    <text x="173" y="387">SFTP</text>
+    <text x="290" y="387">CMP</text>
+  </g>
+</svg>
