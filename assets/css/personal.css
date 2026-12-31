@@ -98,7 +98,7 @@ main ul:not(.tech-tags) > li + li { margin-top: var(--list-spacing, .5rem); }
   stroke-linejoin: round;
 }
 a:is(:hover, :focus-visible, :active) { color: var(--link-hover); }
-.name:is(:hover, :focus-visible) { text-shadow: 1px 2px 4px rgba(163, 111, 137, .25); }
+.name:is(:hover, :focus-visible) { text-shadow: 1px 2px 4px rgba(163, 111, 137, .35); }
 a:not(.name):is(:hover, :focus-visible, :active) {
   background-color: #f0ecf2;
   box-shadow: inset 0 -2px var(--mauve);
