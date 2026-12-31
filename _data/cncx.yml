@@ -1,0 +1,16 @@
+# Thesis section 5.7, Training Set 3. Percentages retain the reported precision.
+- dataset: Human
+  cncx: "95.80"
+  lnc: "96.02"
+- dataset: Mouse
+  cncx: "93.81"
+  lnc: "92.53"
+- dataset: Zebrafish
+  cncx: "86.22"
+  lnc: "91.40"
+- dataset: GENCODE v28 Human
+  cncx: "92.51"
+  lnc: "91.02"
+- dataset: GENCODE v18 Mouse
+  cncx: "96.09"
+  lnc: "92.22"

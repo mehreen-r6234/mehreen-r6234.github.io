@@ -1,0 +1,35 @@
+<table class="cncx-chart">
+  <caption class="metadata">Training Set 3 · Classification accuracy</caption>
+  <thead>
+    <tr>
+      <th scope="col">Test dataset</th>
+      <th class="axis" aria-hidden="true"><span>84%</span><span>88%</span><span>92%</span><span>96%</span><span>100%</span></th>
+      <th scope="col">CNCX</th>
+      <th scope="col">LncFinder</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% assign cncx_total = 0.0 %}
+    {% assign lnc_total = 0.0 %}
+    {% for row in site.data.cncx %}
+      {% assign cncx_total = cncx_total | plus: row.cncx %}
+      {% assign lnc_total = lnc_total | plus: row.lnc %}
+      {% assign x = row.cncx | minus: 84 | times: 6.25 | round: 3 %}
+      {% assign y = row.lnc | minus: 84 | times: 6.25 | round: 3 %}
+      {% assign gap = x | minus: y | abs %}
+      <tr>
+        <th scope="row">{{ row.dataset }}</th>
+        <td aria-hidden="true" class="track{% if gap < 3 %} close{% endif %}" style="--x:{{ x }}%;--y:{{ y }}%"></td>
+        <td>{{ row.cncx }}%</td>
+        <td>{{ row.lnc }}%</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr>
+      <th scope="row" colspan="2">Mean</th>
+      <td>{{ cncx_total | divided_by: site.data.cncx.size | round: 2 }}%</td>
+      <td>{{ lnc_total | divided_by: site.data.cncx.size | round: 2 }}%</td>
+    </tr>
+  </tfoot>
+</table>
