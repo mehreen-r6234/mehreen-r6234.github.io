@@ -24,6 +24,36 @@
     {% include head/custom.html %}
     <link href="{{ base_path }}/feed.xml" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
   {% endif %}
+  <script>
+    (() => {
+      const system = matchMedia('(prefers-color-scheme: dark)');
+      const root = document.documentElement;
+      let preference;
+      try { preference = localStorage.getItem('theme'); } catch {}
+      let button;
+
+      function applyTheme() {
+        const dark = preference ? preference === 'dark' : system.matches;
+        root.dataset.theme = dark ? 'dark' : 'light';
+        if (button) {
+          button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+          button.setAttribute('aria-label', button.title);
+        }
+      }
+
+      applyTheme();
+      system.addEventListener('change', applyTheme);
+      document.addEventListener('DOMContentLoaded', () => {
+        button = document.querySelector('.theme-toggle');
+        applyTheme();
+        button.addEventListener('click', () => {
+          preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          applyTheme();
+          try { localStorage.setItem('theme', preference); } catch {}
+        });
+      });
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Sacramento&amp;display=swap">
@@ -36,6 +66,13 @@
       {% for item in site.data.navigation.main %}
         <a href="{{ site.baseurl }}{{ item.url }}"{% if page.permalink == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
       {% endfor %}
+      <button type="button" class="theme-toggle" aria-label="Switch theme">
+        <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/></svg>
+        <svg class="sun" aria-hidden="true" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+        </svg>
+      </button>
     </nav>
   </header>
   <div class="site-page">
