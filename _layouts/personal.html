@@ -7,6 +7,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% if page.layout == 'personal' %}
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.author.name }}</title>
+  {% if page.url == '/' %}
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ site.author.name | escape }} | Personal Website">
+  <meta property="og:description" content="My professional experience, research interests, and selected projects in software engineering, data, and AI.">
+  <meta property="og:image" content="{{ '/images/mehreen-social.png' | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Mehreen Rahman, Software Engineer · Engineering · Research · Projects">
+  <meta name="twitter:card" content="summary_large_image">
+  {% endif %}
   {% else %}
     {% include base_path %}
     {% include seo.html %}
