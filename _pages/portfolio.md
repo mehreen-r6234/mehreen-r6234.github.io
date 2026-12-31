@@ -370,12 +370,22 @@ hide_title: true
       {% include mask-workflow.svg %}
       <h4>Evaluation results</h4>
       <dl class="project-categories project-metrics">
-        <div><dt>Accuracy</dt><dd>98%</dd></div>
-        <div><dt>Precision</dt><dd>0.98</dd></div>
-        <div><dt>Recall</dt><dd>0.98</dd></div>
-        <div><dt>F1-score</dt><dd>0.98</dd></div>
+        <div><dt>Accuracy</dt><dd>98.113%</dd></div>
+        <div><dt>Precision</dt><dd>0.981</dd></div>
+        <div><dt>Recall</dt><dd>0.981</dd></div>
+        <div><dt>F1-score</dt><dd>0.981</dd></div>
       </dl>
-      <p class="metadata">Reported on 212 test images, with 106 masked and 106 unmasked faces.</p>
+      <p>The model correctly classified 208 of 212 test images, with two errors in each class.</p>
+      <table class="confusion-matrix">
+        <caption>Confusion matrix</caption>
+        <thead>
+          <tr><th scope="col">Actual class</th><th scope="col">Predicted masked</th><th scope="col">Predicted unmasked</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Masked</th><td class="correct">104</td><td>2</td></tr>
+          <tr><th scope="row">Unmasked</th><td>2</td><td class="correct">104</td></tr>
+        </tbody>
+      </table>
       <h4>Performance testing</h4>
       <p>I used Locust to simulate concurrent requests to both endpoints and monitored response times and throughput as the number of users changed.</p>
       <div class="resource-links">
